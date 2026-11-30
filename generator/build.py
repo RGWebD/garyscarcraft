@@ -13,7 +13,7 @@ ADDR1='1212 Blanding Blvd #1'; CITY='Orange Park'; ST='FL'; ZIP='32065'
 ADDR=f'{ADDR1}, {CITY}, {ST} {ZIP}'
 GMAPS="https://www.google.com/maps/place/Gary's+Car+Craft/@30.1278832,-81.7914624,17z/data=!3m1!4b1!4m6!3m5!1s0x88e5c42fc9bd4883:0xe7b2f8ae5cf27f75"
 DIRS='https://www.google.com/maps/dir/?api=1&destination=Gary%27s+Car+Craft+1212+Blanding+Blvd+Orange+Park+FL+32065'
-MAPEMBED='https://www.google.com/maps?q=Gary%27s+Car+Craft,+1212+Blanding+Blvd+%231,+Orange+Park,+FL+32065&z=16&output=embed'
+MAPEMBED='https://maps.google.com/maps?q=30.1278832,-81.7914624&z=16&output=embed'
 APPT='https://garyscarcraftfl.com/appointments/'
 OLD='https://garyscarcraftfl.com/'
 FB='https://www.facebook.com/GarysCarCraft1/'; YELP='https://www.yelp.com/biz/garys-car-craft-orange-park'
@@ -313,7 +313,7 @@ page('index.html',f"Gary's Car Craft | European, Asian & Domestic Auto Repair in
 # =============== SERVICES ===============
 svdata={k:{'code':c,'t':t,'d':d,'short':s} for k,c,t,s,ph,d,b in SVCS}
 pins=''.join(f'<button class="pin" style="--x:{PINS[k][0]}%;--y:{PINS[k][1]}%" data-sv="{k}" role="tab" aria-selected="false" aria-label="{e(svdata[k]["t"])}">{svdata[k]["code"]}</button>' for k in PINS)
-chips=''.join(f'<button data-sv="{k}" role="tab" aria-selected="false">{e(svdata[k]["short"].capitalize())}</button>' for k in svdata)
+chips=''.join(f'<button data-sv="{k}" role="tab" aria-selected="false">{e(svdata[k]["short"][0].upper()+svdata[k]["short"][1:])}</button>' for k in svdata)
 carsvg='''<svg viewBox="0 0 1000 400" aria-hidden="true">
 <line class="road" x1="0" y1="362" x2="1000" y2="362"/>
 <path class="body draw" pathLength="1" d="M60,300 C52,262 70,238 128,228 L240,214 C300,168 360,128 452,120 L612,118 C684,121 734,160 792,206 L884,222 C932,232 952,258 948,292 L946,300 L870,300 A70,70 0 0 0 730,300 L330,300 A70,70 0 0 0 190,300 Z"/>
