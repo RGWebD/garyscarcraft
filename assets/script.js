@@ -39,6 +39,12 @@ const bg=$('.burger'),mn=$('.mnav');
 if(bg){bg.addEventListener('click',()=>{const o=bg.getAttribute('aria-expanded')!=='true';bg.setAttribute('aria-expanded',o);mn.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''});
   $$('a',mn).forEach(a=>a.addEventListener('click',()=>{bg.setAttribute('aria-expanded','false');mn.classList.remove('open');document.body.style.overflow=''}));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open'))bg.click()})}
+/* ---- gauges ---- */
+window.gcc_gauge=el=>{const v=+el.dataset.v,max=+el.dataset.max,dec=+(el.dataset.dec||0);const n=$('.needle',el),val=$('.val',el),out=$('.num',el);
+  const f=Math.min(1,v/max);if(n)n.style.transform=`rotate(${-120+240*f}deg)`;if(val)val.style.strokeDashoffset=String(1-f);
+  if(!out)return;if(RM){out.textContent=v.toFixed(dec);return}
+  const t0=performance.now(),D=2000;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);out.textContent=(v*e).toFixed(dec);if(p<1)requestAnimationFrame(step);else out.textContent=v.toFixed(dec)};requestAnimationFrame(step)};
+window.gcc_odo=el=>{$$('.col',el).forEach(c=>{const d=+c.dataset.d;c.style.transform=`translateY(-${d*1.25}em)`})};
 /* ---- reveals ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.dataset.go)window['gcc_'+e.target.dataset.go]?.(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
 $$('[data-r],.shf,.carbox,[data-go]').forEach(el=>RM?(el.classList.add('in'),el.dataset.go&&window['gcc_'+el.dataset.go]?.(el)):io.observe(el));
@@ -76,12 +82,6 @@ $$('canvas.flagc').forEach(cv=>{
   size();draw();addEventListener('resize',()=>{size();draw()});
   if(!RM)new IntersectionObserver(es=>{run=es[0].isIntersecting;cancelAnimationFrame(raf);if(run)loop()}).observe(cv);
 });
-/* ---- gauges ---- */
-window.gcc_gauge=el=>{const v=+el.dataset.v,max=+el.dataset.max,dec=+(el.dataset.dec||0);const n=$('.needle',el),val=$('.val',el),out=$('.num',el);
-  const f=Math.min(1,v/max);if(n)n.style.transform=`rotate(${-120+240*f}deg)`;if(val)val.style.strokeDashoffset=String(1-f);
-  if(!out)return;if(RM){out.textContent=v.toFixed(dec);return}
-  const t0=performance.now(),D=2000;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);out.textContent=(v*e).toFixed(dec);if(p<1)requestAnimationFrame(step);else out.textContent=v.toFixed(dec)};requestAnimationFrame(step)};
-window.gcc_odo=el=>{$$('.col',el).forEach(c=>{const d=+c.dataset.d;c.style.transform=`translateY(-${d*1.25}em)`})};
 /* ---- services car map ---- */
 const svp=$('.svpanel');
 if(svp){const data=JSON.parse($('#svdata').textContent);const btns=$$('[data-sv]');

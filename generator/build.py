@@ -180,6 +180,8 @@ def ld(*objs): return ''.join(f'<script type="application/ld+json">{json.dumps(o
 NAV=[('index.html','Home'),('services.html','Services'),('makes.html','Makes'),('specials.html','Specials'),('gallery.html','Gallery'),('reviews.html','Reviews'),('about.html','About'),('contact.html','Visit')]
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">'
 SHIELD_D='M0.115,0.045 Q0.5,-0.02 0.885,0.045 L0.9,0.11 Q0.95,0.15 1,0.16 Q1.01,0.5 0.86,0.74 Q0.72,0.93 0.5,1 Q0.28,0.93 0.14,0.74 Q-0.01,0.5 0,0.16 Q0.05,0.15 0.1,0.11 Z'
+import re as _re
+SHIELD_PX=_re.sub(r'(-?[\d.]+),(-?[\d.]+)',lambda m:f'{float(m.group(1))*561:.1f},{float(m.group(2))*673:.1f}',SHIELD_D)
 SVGDEFS=f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="shieldClip" clipPathUnits="objectBoundingBox"><path d="{SHIELD_D}"/></clipPath></defs></svg>'
 
 def head(file,title,desc,img='assets/og-image.jpg',extra=''):
@@ -274,7 +276,7 @@ home=f'''<div class="intro" role="dialog" aria-label="Intro"><div><div class="ri
 <div class="trust"><a class="rt" href="{GMAPS}" rel="noopener" style="text-decoration:none">{RATING} {stars(RATING)} <em>{RCOUNT} Google reviews</em></a><span class="sep"></span><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></div>
 </div>
 <div class="shf"><span class="flagband" aria-hidden="true"></span><div class="clip">{slimg}</div>
-<svg class="rim" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="{SHIELD_D}"/></svg>
+<svg class="rim" viewBox="0 0 561 673" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="{SHIELD_PX}"/></svg>
 <div class="cap" aria-live="polite"></div><img class="gbadge" src="assets/brand/shield-360.webp" width="300" height="360" alt="Gary’s Car Craft green G shield logo"></div>
 </div></section>
 <div class="mq" aria-label="Services"><div class="tr">{mq}{mq.replace('<span>','<span aria-hidden="true">')}</div></div>
@@ -318,6 +320,7 @@ carsvg='''<svg viewBox="0 0 1000 400" aria-hidden="true">
 <path class="glass draw" pathLength="1" d="M300,212 C342,170 388,142 456,136 L522,136 L522,212 Z"/>
 <path class="glass draw" pathLength="1" d="M540,136 L606,136 C654,139 692,170 736,210 L540,212 Z"/>
 <path class="ln draw" pathLength="1" d="M530,214 L530,296 M300,250 L760,250 M880,238 C900,236 922,240 934,250 M62,252 L100,248"/>
+<path class="ln draw" pathLength="1" d="M900,236 C918,234 936,240 944,252 L920,254 Z" style="fill:rgba(255,255,255,.5);stroke:#fff"/><path class="ln draw" pathLength="1" d="M58,246 L92,240 L94,262 L60,266 Z" style="fill:rgba(255,60,50,.55);stroke:#ff5a4d"/><path class="ln" d="M600,236 h26 M420,236 h26"/>
 <circle class="whl" cx="260" cy="300" r="56"/><circle class="rim" cx="260" cy="300" r="34"/><circle class="rim" cx="260" cy="300" r="8"/>
 <circle class="whl" cx="800" cy="300" r="56"/><circle class="rim" cx="800" cy="300" r="34"/><circle class="rim" cx="800" cy="300" r="8"/>
 </svg>'''
@@ -363,7 +366,7 @@ for amt,minv in [(30,300),(40,400),(50,500)]:
 offers={"@context":"https://schema.org","@type":"OfferCatalog","name":"Gary's Car Craft coupons","itemListElement":[{"@type":"Offer","name":f"${a} off any service or repair over ${m}","description":"Certain restrictions apply. Cannot combine with other offers.","validThrough":"2027-01-28","seller":{"@id":BASE+"#business"}} for a,m in [(30,300),(40,400),(50,500)]]}
 spc=phero('specials.html','Specials','Specials','Save up to <span class="chrome">$50.</span>',"Three coupons from Gary’s Car Craft, good on any service or repair over $300, $400 or $500. Mention the coupon when you call.",'g35','SAVE')+f'''
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="coupons">{cps}</div>
-<p class="srcnote" style="text-align:center">Coupons as published on <a class="lnk" href="{OLD}specials/" rel="noopener">their website</a>. Expire 1/28/2027. Certain restrictions apply; one coupon per visit; see shop for details.</p></div></section>
+<p class="srcnote" style="text-align:center">Coupons as published on <a class="lnk" href="{OLD}specials/" rel="noopener">their website</a>. Expire 1/28/2027. Certain restrictions apply; cannot combine with other offers; see shop for details.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">Coupon calculator</span><h2>Which one <span class="neon">fits?</span></h2></div><p>Enter an estimate you already have and see which coupon it qualifies for.</p></div>
 <div class="calc" data-r><div><label for="amt">Your repair estimate</label><div class="amt"><span>$</span><input id="amt" type="number" min="0" max="3000" step="10" value="450" inputmode="numeric"></div><input id="amtr" type="range" min="0" max="1200" step="10" value="450" aria-label="Repair estimate slider"></div>
 <div class="out" aria-live="polite"><label>Coupon value</label><div class="big">−$40</div><p class="msg"></p><p style="margin-top:10px;font-size:12px">Example math only. Final pricing and coupon eligibility are set by the shop.</p></div></div></div></section>
@@ -430,7 +433,7 @@ FAQ=[('Do I need an appointment?','Appointments are recommended. Call (904) 375-
 ('Is the shop wheelchair accessible?','Yes. Google lists a wheelchair-accessible entrance, parking lot and restroom.')]
 faqh=''.join(f'<details data-r><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)
 rowsH=''.join(f'<tr data-d="{d}"><td>{n}</td><td>{h}</td></tr>' for d,n,h in [(1,'Monday','8:00 AM – 5:30 PM'),(2,'Tuesday','8:00 AM – 5:30 PM'),(3,'Wednesday','8:00 AM – 5:30 PM'),(4,'Thursday','8:00 AM – 5:30 PM'),(5,'Friday','8:00 AM – 5:30 PM'),(6,'Saturday','Closed'),(0,'Sunday','Closed')])
-ct=phero('contact.html','Visit','Visit &amp; contact','Pull in. <span class="chrome">We’ll take it from here.</span>',f"{ADDR}. Open Monday to Friday, 8 AM to 5:30 PM.",'g37','VISIT',extra='<p style="margin-top:22px"><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></p>')+f'''
+ct=phero('contact.html','Visit','Visit &amp; contact','Pull in. <span class="chrome">We’ve got it.</span>',f"{ADDR}. Open Monday to Friday, 8 AM to 5:30 PM.",'g37','VISIT',extra='<p style="margin-top:22px"><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></p>')+f'''
 <section class="sec" style="padding-top:20px"><div class="wrap visit">
 <div class="map" data-r><iframe src="{MAPEMBED}" title="Map to Gary's Car Craft" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <div class="infob" data-r><h3>Call the shop</h3><a class="bigtel" href="{TEL}">{PHONE}</a>

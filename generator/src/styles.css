@@ -23,7 +23,7 @@ h3{font-size:clamp(20px,2vw,26px);font-weight:800}
 .eyebrow::before{content:"";width:28px;height:12px;background:var(--check);background-size:6px 6px;border-radius:2px}
 .lead{font-size:clamp(17px,1.5vw,20px);color:#cfd5d1;max-width:62ch}
 .mut{color:var(--mut)}
-.chrome{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.95) 45%,transparent 60%) -200% 0/250% 100% no-repeat,linear-gradient(180deg,#ffffff 0%,#dfe6e9 34%,#6f797e 50%,#eef3f4 63%,#a3adb2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out 1.2s infinite;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(61,255,74,.22))}
+.chrome{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.95) 45%,transparent 60%) -200% 0/250% 100% no-repeat,linear-gradient(180deg,#ffffff 0%,#dfe6e9 34%,#6f797e 50%,#eef3f4 63%,#a3adb2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out 1.2s infinite;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 @keyframes sheen{0%,60%{background-position:-200% 0,0 0}100%{background-position:200% 0,0 0}}
 .neon{color:var(--neon);text-shadow:0 0 18px rgba(61,255,74,.55)}
 .chip{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--fb);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:99px;border:1px dashed rgba(61,255,74,.45);color:#bff5c5;vertical-align:middle;white-space:nowrap}
@@ -100,12 +100,13 @@ h3{font-size:clamp(20px,2vw,26px);font-weight:800}
 .hero .bgword{position:absolute;left:-2vw;bottom:-3vw;z-index:-1;font:900 clamp(120px,20vw,330px)/.8 var(--fd);font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.05);white-space:nowrap;transform:translateX(calc(var(--p,0) * -120px));pointer-events:none}
 .hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,5vw,80px);align-items:center}
 .hgrid>*{min-width:0}
-.hero h1{font-size:clamp(42px,6.2vw,92px);margin:20px 0 22px}
+.hero h1{font-size:clamp(38px,5.1vw,78px);margin:20px 0 22px}
 .hero h1 .l{display:block;overflow:hidden}
 .hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .ready .hero h1 .l>span{transform:none}
 .hero h1 .l:nth-child(2)>span{transition-delay:.12s}.hero h1 .l:nth-child(3)>span{transition-delay:.24s}
 .hero .lead{margin-bottom:30px}
+.hero .btn.xl{height:58px;padding:0 20px;font-size:14.5px}
 .trust{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);width:fit-content;max-width:100%}
 .trust .rt{display:flex;align-items:center;gap:10px;font:800 15px/1 var(--fd)}
 .trust .rt em{font-style:normal;font-weight:500;color:var(--mut);font-family:var(--fb);font-size:13.5px}
@@ -118,9 +119,9 @@ h3{font-size:clamp(20px,2vw,26px);font-weight:800}
 .shf .clip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(5,8,6,.7)),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 60%) -150% 0/220% 100% no-repeat;animation:glint 7s ease-in-out 2s infinite}
 @keyframes glint{0%,70%{background-position:0 0,-150% 0}100%{background-position:0 0,150% 0}}
 .shf svg.rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.shf svg.rim path{fill:none;stroke:var(--neon);stroke-width:7;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 10px rgba(61,255,74,.9)) drop-shadow(0 0 28px rgba(61,255,74,.45));stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.6,.1,.2,1) .3s}
+.shf svg.rim path{fill:none;stroke:var(--neon);stroke-width:7;filter:drop-shadow(0 0 10px rgba(61,255,74,.9)) drop-shadow(0 0 28px rgba(61,255,74,.45));stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.6,.1,.2,1) .3s}
 .ready .shf svg.rim path,.shf.in svg.rim path{stroke-dashoffset:0}
-.shf svg.rim path.in2{stroke:#0a0c0b;stroke-width:3;filter:none}
+
 .shf .cap{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);font:700 11.5px/1.3 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#e6ebe8;text-align:center;width:70%;text-shadow:0 1px 6px #000}
 .shf .gbadge{position:absolute;right:-4%;top:-3%;width:26%;filter:drop-shadow(0 8px 24px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(61,255,74,.35));animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
@@ -443,6 +444,7 @@ h3{font-size:clamp(20px,2vw,26px);font-weight:800}
  .srow:nth-child(even) .ph{order:0}
  .hero{padding-top:110px;min-height:auto}
  .hero .shf{width:min(78%,360px);order:-1}
+ .shf .gbadge{width:21%;right:-2%}
  .hero .flag{inset:-5% -40% 30% -40%}
  .car3 .sl{flex-basis:100%}
  .tl{grid-template-columns:1fr;gap:0}
@@ -479,6 +481,8 @@ h3{font-size:clamp(20px,2vw,26px);font-weight:800}
  .rbig .n{font-size:64px}
  .cp .off{font-size:58px}
  .map,.map iframe{min-height:340px}
+ .carmap{padding:18px 12px}
+ .pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
