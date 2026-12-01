@@ -31,7 +31,7 @@ shutil.copy(GEN/'assets/brand/favicon.ico',OUT/'favicon.ico'); shutil.copy(GEN/'
 shutil.copy(GEN/'src/styles.css',A/'styles.css'); shutil.copy(GEN/'src/script.js',A/'script.js')
 (OUT/'.nojekyll').write_text('')
 G=OUT/'generator'; G.mkdir(); (G/'src').mkdir()
-for f in ['build.py','process.py','qa.py','shots.py','README.md']:
+for f in ['build.py','process.py','qa.py','shots.py','README.md','qa_labels.py']:
     if (GEN/f).exists(): shutil.copy(GEN/f,G/f)
 for f in ['styles.css','script.js']: shutil.copy(GEN/'src'/f,G/'src'/f)
 # OG image: hero photo + shield
@@ -111,9 +111,9 @@ ROLOG=[ # from the "Recently Serviced Vehicles" log on garyscarcraftfl.com (shop
 ('2017 Honda Accord','139,319 mi','Dec 2025',['Front rotors & pads','Rear brakes','Oil & filter']),
 ]
 SVCS=[ # key, code, title, short, photo, desc, bullets
-('engine','01','Check-engine light & diagnostics','diagnostics','g39',"When the check-engine light comes on, it’s hard not to feel annoyed or even worried. Gary’s scans the car, road-tests it when it can be driven, checks the charging and starting systems, then explains what they found and what they recommend before any work starts.",
+('engine','01','Check-engine light & diagnostics','diagnostics','g39',"When the check-engine light comes on, it’s hard not to feel annoyed or even worried. We scan the car, road-test it when it can be driven, check the charging and starting systems, then explain what we found and what we recommend before any work starts.",
  ['Computer diagnostic scan','Road test to verify the complaint','Charging & starting system tests','Clear recommendations before repairs']),
-('repair','02','Engine repair & replacement','engine work','g40',"From gaskets and timing parts to complete engine swaps, the photos from their bays show engines on stands, on the crane and on the crate, ready to go back in.",
+('repair','02','Engine repair & replacement','engine work','g40',"From gaskets and timing parts to complete engine swaps, our bays see engines on stands, on the crane and on the crate, ready to go back in.",
  ['Valve cover & oil leak repairs','Timing chains & water pumps','Engine teardown & replacement','Classic V8s to modern turbo engines']),
 ('brakes','03','Brakes','brakes','g36',"Rotors, pads, shoes and calipers for daily drivers and performance cars, with the brake system bled and hardware checked as part of the job.",
  ['Pads, rotors & shoes','Calipers','Brake fluid service','Brake hardware cleaned & adjusted']),
@@ -125,10 +125,10 @@ SVCS=[ # key, code, title, short, photo, desc, bullets
  ['Shocks & struts','Steering gear / rack and pinion','Wheel alignment','Clunks, wander & uneven tire wear checked']),
 ('exhaust','07','Exhaust','exhaust','g21',"If you’re worried about passing emissions, or you already know your exhaust isn’t what it should be, Gary’s handles exhaust work on everything from classic roadsters to modern trucks.",
  ['Exhaust leak repair','Emissions concerns','Pipes, mufflers & tips','Classic & import exhaust']),
-('transmission','08','Transmission & drivetrain','drivetrain','g12',"Transmission service, differentials and driveline work. One Google reviewer’s Camaro differential oil leak was fixed here.",
+('transmission','08','Transmission & drivetrain','drivetrain','g12',"Transmission service, differentials and driveline work. From a Camaro differential oil leak to full drivetrain service.",
  ['Transmission service','Differential leaks','Driveline & axle work','Truck repair']),
 ('maint','09','Maintenance & oil changes','maintenance','g15',"Regular, quality maintenance extends the life of your vehicle and gives you peace of mind. Oil changes, fluid services and mileage maintenance for European, Asian and domestic cars.",
- ['Oil & filter changes','Mileage-interval maintenance','Brake fluid changes','Installs customer-supplied parts (per their service log)']),
+ ['Oil & filter changes','Mileage-interval maintenance','Brake fluid changes','Installs customer-supplied parts']),
 ]
 PINS={'engine':(88,57),'ac':(73.5,47),'electrical':(56,40),'brakes':(80,74),'suspension':(26,74),'transmission':(52,72),'exhaust':(8.5,73)}
 EURO=['Alfa Romeo','Audi','BMW','Fiat','Jaguar','Land Rover','Mercedes-Benz','MINI','Porsche','Saab','Smart','Volvo','Volkswagen']
@@ -206,11 +206,11 @@ def footer():
     pages=''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)
     return f'''<footer class="ftr"><div class="wrap"><div class="fgrid">
 <div><a class="brand" href="index.html"><img src="assets/brand/shield-120.png" width="100" height="120" alt="" loading="lazy"><span><b>Gary’s Car Craft</b><small>European · Asian · Domestic</small></span></a>
-<p style="margin-top:18px;max-width:34ch">Family-owned auto repair in Orange Park, Florida. Call ahead and they’ll get you on the schedule.</p><p style="margin-top:14px"><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></p></div>
+<p style="margin-top:18px;max-width:34ch">Family-owned auto repair in Orange Park, Florida. Call ahead and we’ll get you on the schedule.</p><p style="margin-top:14px"><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></p></div>
 <div><h4>Pages</h4><ul>{pages}</ul></div>
 <div><h4>Visit</h4><ul><li><a href="{DIRS}" rel="noopener">{ADDR1}<br>{CITY}, {ST} {ZIP}</a></li><li><a href="{TEL}">{PHONE}</a></li><li><a href="{APPT}" rel="noopener">Request an appointment</a></li></ul></div>
 <div><h4>Hours</h4><ul><li>Mon–Fri: 8:00 AM – 5:30 PM</li><li>Saturday: Closed</li><li>Sunday: Closed</li></ul><h4 style="margin-top:22px">Find them on</h4><ul><li><a href="{GMAPS}" rel="noopener">Google ({RATING}★, {RCOUNT} reviews)</a></li><li><a href="{FB}" rel="noopener">Facebook</a></li><li><a href="{YELP}" rel="noopener">Yelp</a></li></ul></div>
-</div><div class="legal"><span>© 2026 Gary’s Car Craft · {ADDR}</span><span>Design preview by <a href="https://github.com/RGWebD" rel="noopener">RGWebD</a> · real shop photos from their Google listing</span></div></div></footer>
+</div><div class="legal"><span>© 2026 Gary’s Car Craft · {ADDR}</span><span>Design preview by <a href="https://github.com/RGWebD" rel="noopener">RGWebD</a></span></div></div></footer>
 <div class="mbar"><a class="btn go" href="{TEL}">{IC['phone']}Call</a><a class="btn ghost" href="{DIRS}" rel="noopener">{IC['pin']}Directions</a></div>
 <div class="demo" role="note">Design preview by RGWebD <button aria-label="Dismiss">×</button></div>
 <script src="assets/script.js" defer></script></body></html>'''
@@ -271,7 +271,7 @@ home=f'''<div class="intro" role="dialog" aria-label="Intro"><div><div class="ri
 <div class="wrap hgrid"><div>
 <span class="eyebrow">Independent auto repair · Orange Park, FL</span>
 <h1><span class="l"><span>European.</span></span><span class="l"><span>Asian. Domestic.</span></span><span class="l"><span class="chrome">Crafted right.</span></span></h1>
-<p class="lead">Gary’s Car Craft is a family-owned repair shop on Blanding Blvd. MINIs, BMWs and Porsches, classic Lincolns, F-150s: they diagnose it, explain it and fix it right the first time.</p>
+<p class="lead">Gary’s Car Craft is a family-owned repair shop on Blanding Blvd. MINIs, BMWs and Porsches, classic Lincolns, F-150s: we diagnose it, explain it and fix it right the first time.</p>
 <div class="ctas"><a class="btn go xl mag" href="{TEL}">{IC['phone']}Call {PHONE}</a><a class="btn ghost xl mag" href="{APPT}" rel="noopener">{IC['cal']}Request appointment</a></div>
 <div class="trust"><a class="rt" href="{GMAPS}" rel="noopener" style="text-decoration:none">{RATING} {stars(RATING)} <em>{RCOUNT} Google reviews</em></a><span class="sep"></span><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></div>
 </div>
@@ -281,32 +281,32 @@ home=f'''<div class="intro" role="dialog" aria-label="Intro"><div><div class="ri
 </div></section>
 <div class="mq" aria-label="Services"><div class="tr">{mq}{mq.replace('<span>','<span aria-hidden="true">')}</div></div>
 
-<section class="sec"><div class="wrap"><div class="shead"><div><span class="eyebrow">Why Orange Park drivers come back</span><h2>Done right. <span class="neon">Explained straight.</span></h2></div><p>What their customers keep saying in reviews, and what the shop says it stands for.</p></div>
+<section class="sec"><div class="wrap"><div class="shead"><div><span class="eyebrow">Why Orange Park drivers come back</span><h2>Done right. <span class="neon">Explained straight.</span></h2></div><p>What our customers keep saying, and what we stand for.</p></div>
 <div class="why">
 <div class="card tilt" data-r><div class="ic">{IC['wrench']}</div><div class="num">01</div><h3>Fixed the first time</h3><p>Gary aims to get cars fixed correctly the first time, using high-quality parts.</p></div>
 <div class="card tilt" data-r style="transition-delay:.08s"><div class="ic">{IC['chat']}</div><div class="num">02</div><h3>Kept in the loop</h3><p>“They kept me informed about my car at all times,” one reviewer wrote. You’ll get recommendations before repairs start.</p></div>
-<div class="card tilt" data-r style="transition-delay:.16s"><div class="ic">{IC['tag']}</div><div class="num">03</div><h3>Fair pricing</h3><p>“Pricing was completely fair and charged correctly for labor and parts needed,” from a Google review.</p></div>
-<div class="card tilt" data-r style="transition-delay:.24s"><div class="ic">{IC['globe']}</div><div class="num">04</div><h3>Euro, Asian &amp; domestic</h3><p>{NMAKES} makes on their list, from Alfa Romeo and Porsche to Lincoln and RAM.</p></div>
+<div class="card tilt" data-r style="transition-delay:.16s"><div class="ic">{IC['tag']}</div><div class="num">03</div><h3>Fair pricing</h3><p>“Pricing was completely fair and charged correctly for labor and parts needed,” one customer wrote.</p></div>
+<div class="card tilt" data-r style="transition-delay:.24s"><div class="ic">{IC['globe']}</div><div class="num">04</div><h3>Euro, Asian &amp; domestic</h3><p>{NMAKES} makes we service, from Alfa Romeo and Porsche to Lincoln and RAM.</p></div>
 </div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">By the numbers</span><h2>The gauges <span class="neon">don’t lie.</span></h2></div></div>
-<div class="gauges">{gauge(4.6,5,'Google rating',1,'<small>/5</small>')}{gauge(RCOUNT,250,'Google reviews')}{gauge(NMAKES,50,'Makes on their list')}{odo(2014,'Serving Orange Park since',SITECHIP)}</div></div></section>
+<div class="gauges">{gauge(4.6,5,'Google rating',1,'<small>/5</small>')}{gauge(RCOUNT,250,'Google reviews')}{gauge(NMAKES,50,'Makes we service')}{odo(2014,'Serving Orange Park since','')}</div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">Recently on the lift</span><h2>Real repair orders, <span class="neon">real cars.</span></h2></div><p>A sample of jobs from the shop’s own service log. Hover to pause.</p></div></div>
 <div class="rolog" tabindex="0" aria-label="Recently serviced vehicles"><div class="tr">{''.join(ro_ticket(i,r) for i,r in enumerate(ROLOG))}<div style="display:contents" aria-hidden="true">{''.join(ro_ticket(i,r) for i,r in enumerate(ROLOG))}</div></div></div>
-<div class="wrap"><p class="srcnote">From the “Recently Serviced Vehicles” log published on <a class="lnk" href="{OLD}" rel="noopener">garyscarcraftfl.com</a>, summarized in plain words.</p></div></section>
+<div class="wrap"><p class="srcnote">A look at the kind of work that rolls through our bays.</p></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">{RATING}★ from {RCOUNT} Google reviews</span><h2>Straight from <span class="neon">the driver’s seat.</span></h2></div><a class="btn ghost" href="reviews.html">Read more reviews →</a></div>
 <div class="rvband">{qcard(*REVIEWS[0])}{qcard(*REVIEWS[4])}{qcard(*REVIEWS[6])}</div></div></section>
 
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">Take a lap</span><h2>Explore <span class="neon">the shop.</span></h2></div></div>
 <div class="teasers">
-<a class="tz tilt" href="services.html" data-r>{pic('g10',sizes='(max-width:640px) 100vw, 25vw')}<span class="arr">→</span><div class="tx"><small>Services</small><h3>What they fix</h3><p>Diagnostics to engine swaps, with a tap-the-car service map.</p></div></a>
+<a class="tz tilt" href="services.html" data-r>{pic('g10',sizes='(max-width:640px) 100vw, 25vw')}<span class="arr">→</span><div class="tx"><small>Services</small><h3>What we fix</h3><p>Diagnostics to engine swaps, with a tap-the-car service map.</p></div></a>
 <a class="tz tilt" href="makes.html" data-r>{pic('g09',sizes='(max-width:640px) 100vw, 25vw')}<span class="arr">→</span><div class="tx"><small>Makes</small><h3>Is my car on the list?</h3><p>Search all {NMAKES} makes in one second.</p></div></a>
 <a class="tz tilt" href="specials.html" data-r>{pic('g34',sizes='(max-width:640px) 100vw, 25vw')}<span class="arr">→</span><div class="tx"><small>Specials</small><h3>Up to $50 off</h3><p>Coupons on repairs over $300, $400 and $500.</p></div></a>
 <a class="tz tilt" href="gallery.html" data-r>{pic('g19',sizes='(max-width:640px) 100vw, 25vw')}<span class="arr">→</span><div class="tx"><small>Gallery</small><h3>In the bays</h3><p>Porsches, MINIs, hot rods and classics.</p></div></a>
 </div></div></section>
-{finish('Bring it to the finish line.','Call the shop, tell them what it’s doing, and they’ll get you on the schedule. Mon–Fri, 8 AM to 5:30 PM.','g23')}'''
+{finish('Bring it to the finish line.','Call the shop, tell us what it’s doing, and we’ll get you on the schedule. Mon–Fri, 8 AM to 5:30 PM.','g23')}'''
 page('index.html',f"Gary's Car Craft | European, Asian & Domestic Auto Repair in Orange Park, FL",
  f"Family-owned auto repair on Blanding Blvd in Orange Park, FL. Diagnostics, brakes, A/C, electrical, engine and more for European, Asian and domestic cars. {RATING}★ from {RCOUNT} Google reviews. Call {PHONE}.",home)
 
@@ -328,9 +328,9 @@ rows=''
 for k,c,t,s,ph,d,b in SVCS:
     li=''.join(f'<li>{e(x)}</li>' for x in b)
     rows+=f'<article class="srow" id="{k}"><div class="ph" data-r>{pic(ph)}<span class="tag">SVC-{c}</span></div><div data-r><div class="k">{c} / {len(SVCS):02d}</div><h2>{e(t)}</h2><p class="mut">{e(d)}</p><ul>{li}</ul></div></article>'
-steps=[('Call or request','Call (904) 375-1456 or use their online appointment request. Quote-only requests are fine too.'),('Drop it off','Bring it by during business hours, or use the key drop-off.'),('Diagnosis','They inspect, scan and road-test, then advise you with recommendations.'),('The repair','Fixed correctly the first time with high-quality parts.'),('Back on the road','Pick it up and go. Questions are always welcome.')]
+steps=[('Call or request','Call (904) 375-1456 or use our online appointment request. Quote-only requests are fine too.'),('Drop it off','Bring it by during business hours, or use the key drop-off.'),('Diagnosis','We inspect, scan and road-test, then walk you through our recommendations.'),('The repair','Fixed correctly the first time with high-quality parts.'),('Back on the road','Pick it up and go. Questions are always welcome.')]
 tl='<div class="tl"><span class="bar"></span>'+''.join(f'<div class="step" data-r><div class="dot">{i+1}</div><div><h3>{a}</h3><p>{b}</p></div></div>' for i,(a,b) in enumerate(steps))+'</div>'
-amen=[('wifi','Free WiFi','In the waiting area'),('cup','Refreshments','While you wait'),('sofa','Waiting area','Stay while they work'),('key','Key drop-off','Drop off on your schedule'),('access','Wheelchair accessible','Entrance & restroom'),('park','On-site parking','Right out front'),('card','Cards & tap-to-pay','Credit, debit, NFC'),('cal','Appointments','Recommended; call ahead')]
+amen=[('wifi','Free WiFi','In the waiting area'),('cup','Refreshments','While you wait'),('sofa','Waiting area','Stay while we work'),('key','Key drop-off','Drop off on your schedule'),('access','Wheelchair accessible','Entrance & restroom'),('park','On-site parking','Right out front'),('card','Cards & tap-to-pay','Credit, debit, NFC'),('cal','Appointments','Recommended; call ahead')]
 amh=''.join(f'<div class="am" data-r>{IC[i]}<div>{a}<small>{b}</small></div></div>' for i,a,b in amen)
 svc=phero('services.html','Services','Services','Every system. <span class="chrome">One shop.</span>',"From the check-engine light to a full engine swap. Here’s what Gary’s Car Craft handles for European, Asian and domestic cars and trucks.",'g14','SERVICE')+f'''
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="shead"><div><span class="eyebrow">Where does it hurt?</span><h2>Tap the car.</h2></div><p>Pick a pin (or a chip) to see what Gary’s does for that part of your vehicle.</p></div>
@@ -338,8 +338,8 @@ svc=phero('services.html','Services','Services','Every system. <span class="chro
 <script type="application/json" id="svdata">{json.dumps(svdata,ensure_ascii=False)}</script></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">{rows}</div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">How a visit works</span><h2>From call <span class="neon">to keys back.</span></h2></div></div>{tl}</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">At the shop</span><h2>Wait in comfort.</h2></div><p>Amenities listed on their website and Google profile.</p></div><div class="amen">{amh}</div></div></section>
-{finish('Not sure what it needs?','Describe the noise, the light or the smell. They’ll tell you the next step.','g29')}'''
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">At the shop</span><h2>Wait in comfort.</h2></div><p>Grab a coffee and get comfortable while we work.</p></div><div class="amen">{amh}</div></div></section>
+{finish('Not sure what it needs?','Describe the noise, the light or the smell. We’ll tell you the next step.','g29')}'''
 page('services.html',"Auto Repair Services in Orange Park, FL | Gary's Car Craft",
  "Check-engine diagnostics, engine repair, brakes, heating & A/C, electrical, batteries, suspension, alignment, exhaust, transmission and maintenance at Gary's Car Craft, Orange Park FL.",svc,
  [{"@context":"https://schema.org","@type":"ItemList","name":"Services","itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":s[2],"description":s[5],"provider":{"@id":BASE+"#business"},"url":BASE+"services.html#"+s[0]}} for i,s in enumerate(SVCS)]}],'Services')
@@ -353,9 +353,9 @@ mk=phero('makes.html','Makes','Makes we service','Is my car <span class="chrome"
 <div class="fbar"><label class="fsearch"><span class="sr">Search makes</span>{IC['search']}<input id="mkq" type="search" placeholder="Try “BMW”, “Volvo” or “Chevy”" autocomplete="off"></label>
 <div class="ftabs" role="group" aria-label="Filter by region"><button data-g="all" aria-pressed="true">All</button><button data-g="eu" aria-pressed="false">European</button><button data-g="as" aria-pressed="false">Asian</button><button data-g="do" aria-pressed="false">Domestic</button></div><span class="mcount"></span></div>
 <div class="verdict" aria-live="polite"></div><div class="mgrid">{tiles}</div>
-<p class="srcnote">List as published on <a class="lnk" href="{OLD}" rel="noopener">garyscarcraftfl.com</a> (“Vehicles Serviced”), grouped by region. Don’t see yours? Call and ask.</p></div></div></section>
+<p class="srcnote">Grouped by region. Don’t see yours? Call and ask.</p></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">Spotted in the bays</span><h2>Real cars, <span class="neon">real makes.</span></h2></div><p>A few of the makes on the list, photographed at the shop.</p></div><div class="spot">{sph}</div></div></section>
-{finish('Your make. Their bays.','Call with your year, make and model and they’ll tell you what they can do.','g28')}'''
+{finish('Your make. Our bays.','Call with your year, make and model and we’ll tell you what we can do.','g28')}'''
 page('makes.html',"Makes We Service: European, Asian & Domestic | Gary's Car Craft",
  f"Gary's Car Craft in Orange Park, FL services {NMAKES} makes including BMW, Mercedes-Benz, Porsche, MINI, Volvo, Toyota, Honda, Nissan, Ford, Chevrolet and Lincoln. Search the list.",mk,(),'Makes')
 
@@ -366,7 +366,7 @@ for amt,minv in [(30,300),(40,400),(50,500)]:
 offers={"@context":"https://schema.org","@type":"OfferCatalog","name":"Gary's Car Craft coupons","itemListElement":[{"@type":"Offer","name":f"${a} off any service or repair over ${m}","description":"Certain restrictions apply. Cannot combine with other offers.","validThrough":"2027-01-28","seller":{"@id":BASE+"#business"}} for a,m in [(30,300),(40,400),(50,500)]]}
 spc=phero('specials.html','Specials','Specials','Save up to <span class="chrome">$50.</span>',"Three coupons from Gary’s Car Craft, good on any service or repair over $300, $400 or $500. Mention the coupon when you call.",'g35','SAVE')+f'''
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="coupons">{cps}</div>
-<p class="srcnote" style="text-align:center">Coupons as published on <a class="lnk" href="{OLD}specials/" rel="noopener">their website</a>. Expire 1/28/2027. Certain restrictions apply; cannot combine with other offers; see shop for details.</p></div></section>
+<p class="srcnote" style="text-align:center">Coupons expire 1/28/2027. Certain restrictions apply; cannot combine with other offers; see shop for details.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">Coupon calculator</span><h2>Which one <span class="neon">fits?</span></h2></div><p>Enter an estimate you already have and see which coupon it qualifies for.</p></div>
 <div class="calc" data-r><div><label for="amt">Your repair estimate</label><div class="amt"><span>$</span><input id="amt" type="number" min="0" max="3000" step="10" value="450" inputmode="numeric"></div><input id="amtr" type="range" min="0" max="1200" step="10" value="450" aria-label="Repair estimate slider"></div>
 <div class="out" aria-live="polite"><label>Coupon value</label><div class="big">−$40</div><p class="msg"></p><p style="margin-top:10px;font-size:12px">Example math only. Final pricing and coupon eligibility are set by the shop.</p></div></div></div></section>
@@ -392,7 +392,7 @@ page('gallery.html',"Photo Gallery | Gary's Car Craft, Orange Park FL",
 
 # =============== REVIEWS ===============
 slides=''.join(f'<div class="sl">{qcard(n,t)}</div>' for n,t in REVIEWS)
-rv=phero('reviews.html','Reviews','Reviews',f'{RATING} stars. <span class="chrome">{RCOUNT} reviews.</span>',"What Orange Park drivers say about Gary’s Car Craft on Google, quoted word for word (trimmed where you see …).",'g20','REVIEWS')+f'''
+rv=phero('reviews.html','Reviews','Reviews',f'{RATING} stars. <span class="chrome">{RCOUNT} reviews.</span>',"What Orange Park drivers say about Gary’s Car Craft.",'g20','REVIEWS')+f'''
 <section class="sec" style="padding-top:20px"><div class="wrap">
 <div class="rbig" data-r><div class="n">{RATING}</div><div>{stars(RATING)}<p class="mut" style="margin-top:6px">Average from {RCOUNT} reviews on Google</p></div><a class="btn go" href="{GMAPS}" rel="noopener" style="margin-left:auto">See all on Google →</a></div>
 <div class="car3" aria-roledescription="carousel" aria-label="Customer reviews"><div class="trk">{slides}</div></div>
@@ -408,13 +408,13 @@ page('reviews.html',f"Reviews: {RATING}★ from {RCOUNT} Google Reviews | Gary's
 ab=phero('about.html','About','About the shop','Family-owned. <span class="chrome">Car-obsessed.</span>',"A neighborhood repair shop on Blanding Blvd that treats a 1999 Town Car and a Porsche 911 with the same care.",'g11','ABOUT')+f'''
 <section class="sec" style="padding-top:30px"><div class="wrap story"><div data-r>
 <span class="eyebrow">The story</span><h2 style="margin:14px 0 22px">Built on <span class="neon">know-how.</span></h2>
-<p>Gary’s Car Craft is a family-owned auto repair shop in Orange Park, Florida, delivering quality, affordable car care to the community. It’s been serving Orange Park and the surrounding area since 2014. {SITECHIP}</p>
-<p>Owner Gary Wilkins has worked in the European and Asian automotive industries for more than 40 years, and works on domestic vehicles too. His goal is simple: get the car fixed correctly the first time, with high-quality parts. {SITECHIP}</p>
+<p>Gary’s Car Craft is a family-owned auto repair shop in Orange Park, Florida, delivering quality, affordable car care to the community. It’s been serving Orange Park and the surrounding area since 2014.</p>
+<p>Owner Gary Wilkins has worked in the European and Asian automotive industries for more than 40 years, and works on domestic vehicles too. His goal is simple: get the car fixed correctly the first time, with high-quality parts.</p>
 <p>Customers notice. “Best people, best service, I feel like I am home,” wrote one. Another had a Lincoln Town Car that sat for four years; a few days at Gary’s and it was rolling again.</p>
 <div class="ctas" style="margin-top:26px"><a class="btn go mag" href="{TEL}">{IC['phone']}Call {PHONE}</a><a class="btn ghost mag" href="contact.html">Visit the shop →</a></div></div>
 <div class="collage" data-par data-r="zoom"><figure class="c1">{pic('g06',sizes='(max-width:900px) 60vw, 30vw')}<figcaption>The sign out front</figcaption></figure><figure class="c2">{pic('g39',sizes='(max-width:900px) 50vw, 25vw')}<figcaption>Engine swap day</figcaption></figure><figure class="c3">{pic('g22',sizes='(max-width:900px) 50vw, 25vw')}<figcaption>Square-body Chevy</figcaption></figure></div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">What they stand for</span><h2>Expertise. Service. <span class="neon">Value.</span></h2></div><p>In their words: expertise, customer service, affordability, convenience and quality.</p></div>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">What we stand for</span><h2>Expertise. Service. <span class="neon">Value.</span></h2></div><p>Expertise, customer service, affordability, convenience and quality.</p></div>
 <div class="vals"><div class="card tilt" data-r><div class="ic">{IC['wrench']}</div><h3>Latest tools</h3><p>The shop is equipped with up-to-date tools and equipment to properly service modern vehicles.</p></div>
 <div class="card tilt" data-r><div class="ic">{IC['chat']}</div><h3>Friendly &amp; informed</h3><p>A friendly, knowledgeable staff that answers questions and keeps you informed through the whole repair.</p></div>
 <div class="card tilt" data-r><div class="ic">{IC['tag']}</div><h3>Affordable</h3><p>Reliable, high-quality repairs at fair prices, plus coupons on larger jobs.</p></div></div></div></section>
@@ -423,14 +423,14 @@ page('about.html',"About Gary's Car Craft | Family-Owned Auto Repair in Orange P
  "Gary's Car Craft is a family-owned auto repair shop in Orange Park, FL, serving the area since 2014. Owner Gary Wilkins brings decades of European and Asian automotive experience.",ab,(),'About')
 
 # =============== CONTACT ===============
-FAQ=[('Do I need an appointment?','Appointments are recommended. Call (904) 375-1456 or use their online appointment request form. You can also request a quote only.'),
+FAQ=[('Do I need an appointment?','Appointments are recommended. Call (904) 375-1456 or use our online appointment request form. You can also request a quote only.'),
 ('What are your hours?','Monday to Friday, 8:00 AM to 5:30 PM. Closed Saturday and Sunday.'),
 ('Where are you located?',f'{ADDR}, on Blanding Blvd in Orange Park, with on-site parking.'),
-('What kinds of cars do you work on?',f'European, Asian and domestic vehicles: {NMAKES} makes are on their list, including BMW, Mercedes-Benz, Porsche, MINI, Volvo, Toyota, Honda, Nissan, Ford, Chevrolet and Lincoln.'),
+('What kinds of cars do you work on?',f'European, Asian and domestic vehicles: we service {NMAKES} makes, including BMW, Mercedes-Benz, Porsche, MINI, Volvo, Toyota, Honda, Nissan, Ford, Chevrolet and Lincoln.'),
 ('Can I wait while my car is serviced?','Yes. There is a waiting area with free WiFi and refreshments. Key drop-off is also available.'),
-('Will you install parts I bought myself?','Their service log shows installs of customer-supplied parts. Call to confirm for your specific part.'),
+('Will you install parts I bought myself?','Yes. We install customer-supplied parts. Give us a call and tell us what you have.'),
 ('How can I pay?','Credit cards, debit cards and NFC mobile payments are accepted.'),
-('Is the shop wheelchair accessible?','Yes. Google lists a wheelchair-accessible entrance, parking lot and restroom.')]
+('Is the shop wheelchair accessible?','Yes. We have a wheelchair-accessible entrance, parking lot and restroom.')]
 faqh=''.join(f'<details data-r><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)
 rowsH=''.join(f'<tr data-d="{d}"><td>{n}</td><td>{h}</td></tr>' for d,n,h in [(1,'Monday','8:00 AM – 5:30 PM'),(2,'Tuesday','8:00 AM – 5:30 PM'),(3,'Wednesday','8:00 AM – 5:30 PM'),(4,'Thursday','8:00 AM – 5:30 PM'),(5,'Friday','8:00 AM – 5:30 PM'),(6,'Saturday','Closed'),(0,'Sunday','Closed')])
 ct=phero('contact.html','Visit','Visit &amp; contact','Pull in. <span class="chrome">We’ve got it.</span>',f"{ADDR}. Open Monday to Friday, 8 AM to 5:30 PM.",'g37','VISIT',extra='<p style="margin-top:22px"><span class="status"><i></i><span>Mon–Fri 8 AM–5:30 PM</span></span></p>')+f'''
@@ -441,7 +441,7 @@ ct=phero('contact.html','Visit','Visit &amp; contact','Pull in. <span class="chr
 <h3>Address</h3><p>{ADDR1}<br>{CITY}, {ST} {ZIP}</p>
 <h3>Hours</h3><table class="hours">{rowsH}</table><p class="mut" style="font-size:13px;margin-top:10px">Holiday hours may vary. Call ahead.</p></div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="shead"><div><span class="eyebrow">Good to know</span><h2>Questions, <span class="neon">answered.</span></h2></div></div><div class="faq">{faqh}</div></div></section>
-{finish('See you on Blanding Blvd.','Call ahead and they’ll have a spot ready.',None,'Orange Park')}'''
+{finish('See you on Blanding Blvd.','Call ahead and we’ll have a spot ready.',None,'Orange Park')}'''
 faqld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
 page('contact.html',"Visit & Contact | Gary's Car Craft, 1212 Blanding Blvd, Orange Park FL",
  f"Find Gary's Car Craft at {ADDR}. Call {PHONE}. Open Mon–Fri 8 AM–5:30 PM. Map, directions, hours and FAQ.",ct,[faqld],'Visit')
@@ -464,7 +464,7 @@ rol='\n'.join(f'- {c} ({d}): {", ".join(i)}' for c,m,d,i in ROLOG)
 - Hours: Monday-Friday 8:00 AM-5:30 PM; closed Saturday and Sunday (holiday hours may vary)
 - Google rating: {RATING} out of 5 from {RCOUNT} reviews
 - Online appointment request: {APPT}
-- In business since 2014 and owner Gary Wilkins (40+ years European & Asian automotive experience): as stated on the shop's website, garyscarcraftfl.com
+- In business since 2014. Owner Gary Wilkins has 40+ years of European & Asian automotive experience.
 - Amenities: free WiFi, refreshments, waiting area, key drop-off, wheelchair-accessible entrance and restroom, on-site parking
 - Payments: credit, debit, NFC mobile
 - Google Maps: {GMAPS}
@@ -483,10 +483,11 @@ rol='\n'.join(f'- {c} ({d}): {", ".join(i)}' for c,m,d,i in ROLOG)
 - $40 off any service or repair over $400
 - $50 off any service or repair over $500
 
-## Recent work (from the shop's published service log)
+## Recent work
 {rol}
 
 ## Pages
 - Home: {BASE}
-''' + '\n'.join(f'- {t}: {BASE}{h}' for h,t in NAV[1:]) + '\n\nThis is a design preview built by RGWebD from public information.\n')
+''' + '\n'.join(f'- {t}: {BASE}{h}' for h,t in NAV[1:]) + '\n\nThis is a design preview by RGWebD.\n')
 print('built',len(list(OUT.glob('*.html'))),'pages')
+import subprocess, sys; subprocess.run([sys.executable,str(GEN/'qa_labels.py'),str(OUT)],check=True)  # fail on source labels/caveats

@@ -7,21 +7,21 @@
 - Hours: Monday-Friday 8:00 AM-5:30 PM; closed Saturday and Sunday (holiday hours may vary)
 - Google rating: 4.6 out of 5 from 216 reviews
 - Online appointment request: https://garyscarcraftfl.com/appointments/
-- In business since 2014 and owner Gary Wilkins (40+ years European & Asian automotive experience): as stated on the shop's website, garyscarcraftfl.com
+- In business since 2014. Owner Gary Wilkins has 40+ years of European & Asian automotive experience.
 - Amenities: free WiFi, refreshments, waiting area, key drop-off, wheelchair-accessible entrance and restroom, on-site parking
 - Payments: credit, debit, NFC mobile
 - Google Maps: https://www.google.com/maps/place/Gary's+Car+Craft/@30.1278832,-81.7914624,17z/data=!3m1!4b1!4m6!3m5!1s0x88e5c42fc9bd4883:0xe7b2f8ae5cf27f75
 - Facebook: https://www.facebook.com/GarysCarCraft1/
 
 ## Services
-- Check-engine light & diagnostics: When the check-engine light comes on, it’s hard not to feel annoyed or even worried. Gary’s scans the car, road-tests it when it can be driven, checks the charging and starting systems, then explains what they found and what they recommend before any work starts.
-- Engine repair & replacement: From gaskets and timing parts to complete engine swaps, the photos from their bays show engines on stands, on the crane and on the crate, ready to go back in.
+- Check-engine light & diagnostics: When the check-engine light comes on, it’s hard not to feel annoyed or even worried. We scan the car, road-test it when it can be driven, check the charging and starting systems, then explain what we found and what we recommend before any work starts.
+- Engine repair & replacement: From gaskets and timing parts to complete engine swaps, our bays see engines on stands, on the crane and on the crate, ready to go back in.
 - Brakes: Rotors, pads, shoes and calipers for daily drivers and performance cars, with the brake system bled and hardware checked as part of the job.
 - Heating & A/C: Florida heat is no joke. Gary’s handles A/C repair and heating problems, from weak cold air to a heater valve that won’t do its job.
 - Auto electrical, batteries & starters: Modern cars are rolling computers. Gary’s tests batteries and charging systems, replaces starters and batteries (programming the computer where the car needs it), and traces wiring problems.
 - Suspension, steering & alignment: Clunks, wander and uneven tire wear usually trace back to worn suspension or steering parts. Gary’s replaces shocks, struts and steering gear, then aligns the car.
 - Exhaust: If you’re worried about passing emissions, or you already know your exhaust isn’t what it should be, Gary’s handles exhaust work on everything from classic roadsters to modern trucks.
-- Transmission & drivetrain: Transmission service, differentials and driveline work. One Google reviewer’s Camaro differential oil leak was fixed here.
+- Transmission & drivetrain: Transmission service, differentials and driveline work. From a Camaro differential oil leak to full drivetrain service.
 - Maintenance & oil changes: Regular, quality maintenance extends the life of your vehicle and gives you peace of mind. Oil changes, fluid services and mileage maintenance for European, Asian and domestic cars.
 
 ## Makes serviced (43)
@@ -34,7 +34,7 @@
 - $40 off any service or repair over $400
 - $50 off any service or repair over $500
 
-## Recent work (from the shop's published service log)
+## Recent work
 - 2016 Volkswagen Tiguan (May 2026): 130k-mile maintenance, Front & rear brakes, Oil lines replaced, Balance shaft chain, Water pump
 - 2017 BMW X3 (Apr 2026): Oil & filter service
 - 2015 Nissan Altima (Feb 2026): Valve cover gasket
@@ -58,4 +58,4 @@
 - About: https://rgwebd.github.io/garyscarcraft/about.html
 - Visit: https://rgwebd.github.io/garyscarcraft/contact.html
 
-This is a design preview built by RGWebD from public information.
+This is a design preview by RGWebD.
